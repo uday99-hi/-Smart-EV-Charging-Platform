@@ -130,14 +130,6 @@ Temperature
 Energy delivered
 Charging status
 
-Today 1:18 PM
-Yes
-Next
-
-Perfect. Let's now fill the README completely.
-
-Open your README.md, delete anything currently inside it, and paste this:
-
 # Smart EV Charging Intelligence Platform
 
 A real-time EV charging monitoring and anomaly detection platform built using Python, FastAPI, PostgreSQL, Machine Learning, and Power BI.
@@ -160,7 +152,7 @@ The system collects:
 
 The data flows through the following pipeline:
 
-```text
+
 EV Charging Station Simulator
             ↓
        FastAPI Backend
@@ -170,82 +162,9 @@ EV Charging Station Simulator
     Anomaly Detection
             ↓
         Power BI
-Key Features
-Real-time EV charging data simulation
-Multiple charging station simulation
-FastAPI REST API
-PostgreSQL data storage
-Charging session tracking
-Machine Learning anomaly detection
-Normal vs anomaly classification
-Station-level anomaly analysis
-Power BI analytical dashboard
-Git/GitHub version control
-Technologies Used
-Programming
-Python
-Backend
-FastAPI
-Uvicorn
-Pydantic
-Database
-PostgreSQL
-psycopg2
-Machine Learning
-Pandas
-Scikit-learn
-Isolation Forest
-Data Simulation
-Python
-Requests
-Random
-Visualization
-Microsoft Power BI
-Development Tools
-VS Code
-Git
-GitHub
-Project Structure
-Smart-EV-Charging-Platform/
-│
-├── backend/
-│   └── main.py
-│
-├── database/
-│   ├── connection.py
-│   └── check_anomalies.py
-│
-├── ml/
-│   ├── anomaly_detection.py
-│   ├── evaluate_model.py
-│   ├── analyze_anomalies.py
-│   └── generate_training_data.py
-│
-├── simulator/
-│   ├── charging_station.py
-│   └── run_all_stations.py
-│
-├── .gitignore
-└── README.md
-EV Charging Simulation
 
-The project simulates five EV charging stations:
 
-EVCS-001
-EVCS-002
-EVCS-003
-EVCS-004
-EVCS-005
 
-Each station generates changing telemetry values including:
-
-Charging power
-Battery percentage
-Temperature
-Energy delivered
-Charging status
-
-The simulator sends the generated telemetry to the FastAPI backend using HTTP POST requests
 
 FastAPI Backend
 
