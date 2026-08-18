@@ -1,94 +1,78 @@
 # Smart EV Charging Intelligence Platform
 
-A real-time EV charging monitoring and anomaly detection platform built using Python, FastAPI, PostgreSQL, Machine Learning, and Power BI.
+This project is an EV charging monitoring and anomaly detection system built using Python, FastAPI, PostgreSQL, Machine Learning and Power BI.
 
-The project simulates multiple EV charging stations, collects charging telemetry, stores the data in PostgreSQL, detects abnormal charging behavior using Machine Learning, and presents analytical insights through a Power BI dashboard.
+The project simulates data from multiple EV charging stations, sends the data to a FastAPI backend, stores it in PostgreSQL and uses Machine Learning to identify unusual charging behavior. The processed data is then visualized using Power BI.
 
 ## Project Overview
 
-The Smart EV Charging Intelligence Platform is designed to monitor EV charging stations and identify unusual charging behavior.
-
-The system collects:
-
-- Station ID
-- Charging status
-- Charging power
-- Battery level
-- Temperature
-- Energy delivered
-- Timestamp
-
-The data flows through the following pipeline:
+The main flow of the project is:
 
 ```text
-EV Charging Station Simulator
-            ↓
-       FastAPI Backend
-            ↓
-        PostgreSQL
-            ↓
-    Anomaly Detection
-            ↓
-        Power BI
-
-
-Key Features
-
-Real-time EV charging data simulation
-Multiple charging station simulation
-FastAPI REST API
-PostgreSQL data storage
-Charging session tracking
-Machine Learning anomaly detection
-Normal vs anomaly classification
-Station-level anomaly analysis
-Power BI analytical dashboard
-Git/GitHub version control
-
-
---Technologies Used-
-
-Programming
-
--Python
-
-
--Backend
--FastAPI
--Uvicorn
--Pydantic
-
-
-Database
-
--PostgreSQL
--psycopg2
-
-
+EV Charging Simulator
+        ↓
+    FastAPI
+        ↓
+   PostgreSQL
+        ↓
 Machine Learning
-
--Pandas
--Scikit-learn
--Isolation Forest
+        ↓
+    Power BI
 
 
-Data Simulation
+The system collects the following charging information:
 
--Python
--Requests
--Random
+Station ID
+Charging status
+Charging power
+Battery level
+Temperature
+Energy delivered
+Created timestamp
+Anomaly status
+
+Features
+Simulates multiple EV charging stations
+Sends charging data through a FastAPI API
+Stores charging data in PostgreSQL
+Detects abnormal charging records using Isolation Forest
+Evaluates the Machine Learning model
+Performs charging data analysis
+Includes demand prediction
+Power BI dashboard for visual analysis
+Station-wise charging analysis
 
 
-Visualization
 
--Microsoft Power BI
+Technologies Used
+
+Programming:
+Python
+
+Backend:
+FastAPI
+Uvicorn
+Pydantic
+
+Database:
+PostgreSQL
+psycopg2
+
+Machine Learning / Data Analysis:
+Pandas
+Scikit-learn
+Isolation Forest
+
+Visualization:
+Microsoft Power BI
+
+Tools:
+VS Code
+Git
+GitHub
 
 
-Development Tools
-
--VS Code
--Git
--GitHub
+Project Structure
 
 Smart-EV-Charging-Platform/
 │
@@ -103,7 +87,9 @@ Smart-EV-Charging-Platform/
 │   ├── anomaly_detection.py
 │   ├── evaluate_model.py
 │   ├── analyze_anomalies.py
-│   └── generate_training_data.py
+│   ├── generate_training_data.py
+│   ├── demand_prediction.py
+│   └── demand_data_analysis.py
 │
 ├── simulator/
 │   ├── charging_station.py
@@ -115,69 +101,29 @@ Smart-EV-Charging-Platform/
 
 EV Charging Simulation
 
-The project simulates five EV charging stations:
+The simulator currently generates data for five charging stations:
+
 EVCS-001
 EVCS-002
 EVCS-003
 EVCS-004
 EVCS-005
 
-Each station generates changing telemetry values including:
-
-Charging power
-Battery percentage
-Temperature
-Energy delivered
-Charging status
-
-# Smart EV Charging Intelligence Platform
-
-A real-time EV charging monitoring and anomaly detection platform built using Python, FastAPI, PostgreSQL, Machine Learning, and Power BI.
-
-The project simulates multiple EV charging stations, collects charging telemetry, stores the data in PostgreSQL, detects abnormal charging behavior using Machine Learning, and presents analytical insights through a Power BI dashboard.
-
-## Project Overview
-
-The Smart EV Charging Intelligence Platform is designed to monitor EV charging stations and identify unusual charging behavior.
-
-The system collects:
-
-- Station ID
-- Charging status
-- Charging power
-- Battery level
-- Temperature
-- Energy delivered
-- Timestamp
-
-The data flows through the following pipeline:
-
-
-EV Charging Station Simulator
-            ↓
-       FastAPI Backend
-            ↓
-        PostgreSQL
-            ↓
-    Anomaly Detection
-            ↓
-        Power BI
-
-
+The generated data includes charging power, battery level, temperature, energy delivered and charging status.
 
 
 FastAPI Backend
 
-The FastAPI backend receives charging telemetry through: POST /charging-data
-The backend validates the incoming data using Pydantic and stores it in PostgreSQL.
+The FastAPI backend receives charging telemetry using:
+POST /charging-data
+The incoming data is validated using Pydantic and then stored in PostgreSQL.
 
 
+PostgreSQL
 
-PostgreSQL Database
+PostgreSQL is used to store the charging records.
 
-PostgreSQL is used to store charging telemetry and charging session information.
-
-The main charging data includes: 
+The main fields are:
 station_id
 status
 power
@@ -186,105 +132,126 @@ temperature
 energy_delivered
 created_at
 anomaly_status
+Database credentials are kept outside the source code using environment variables and are excluded from GitHub.
 
----Machine Learning Anomaly Detection---
 
-The project uses the Isolation Forest algorithm to identify unusual charging behavior.
 
-The model uses four main features:
+Machine Learning
+
+The project uses Isolation Forest for anomaly detection.
+
+The model uses these features:
+
 Power
-Battery Level
+Battery level
 Temperature
-Energy Delivered
+Energy delivered
+
+Each record is classified as either normal or anomalous.
+
+The model is also evaluated using a train-test split and classification metrics.
 
 
-Data Analysis Insights
+Demand Prediction
 
-Analysis of the labeled charging records revealed significant differences between normal and anomalous charging behavior.
+The project also includes a demand prediction module for analyzing charging power.
 
-Average Charging Power
-Average Energy Delivered
-Temperature
-Anomalies by Station
+The model is evaluated using:
+MAE
+RMSE
+R²
 
 
----Power BI Dashboard---
+Power BI Dashboard
 
-The Power BI dashboard provides analytical insights into charging station performance and abnormal charging behavior.
+The Power BI dashboard is used to analyze the charging data.
 
-The dashboard includes:
+It includes:
 
-Station-level charging analysis
-Normal vs anomaly distribution
+Total charging records
+Average battery level
 Average charging power
+Average temperature
+Total energy delivered
 Charging power over time
 Battery level over time
 Temperature over time
 Energy delivered over time
+Normal vs anomaly records
 Normal vs anomaly by station
 Average charging power by station
 Average battery level by station
+Average temperature by station
 Energy delivered by station
+Predicted charging power by station
 
-The dashboard is designed to help identify unusual charging behavior and compare the performance of different charging stations.
+The dashboard helps compare different charging stations and identify unusual charging behavior.
 
----How to Run the Project---
 
-1. Clone the Repository
+
+How to Run
+
+1. Clone the repository
 git clone https://github.com/uday99-hi/-Smart-EV-Charging-Platform.git
 cd -Smart-EV-Charging-Platform
 
-2. Create Virtual Environment
+2. Create a virtual environment
 python -m venv venv
 
-3. Activate Virtual Environment
+3. Activate the environment
+PowerShell:
 .\venv\Scripts\Activate.ps1
 
-4. Install Dependencies
+4. Install the required packages
 python -m pip install fastapi uvicorn pandas scikit-learn psycopg2-binary requests
 
 5. Configure PostgreSQL
-Make sure PostgreSQL is running and configure the database connection in:
-database/connection.py
-Do not commit database passwords or other sensitive credentials to GitHub.
+Make sure PostgreSQL is running and configure the database connection using environment variables.
 
-6. Start FastAPI
-From the project root:
+Do not add database passwords or other sensitive information to GitHub.
+
+6. Start the FastAPI server
 python -m uvicorn backend.main:app --reload
-The API will run locally on:
+
+The API will run at:
 http://127.0.0.1:8000
 
-7. Run the Charging Simulator
+7. Run the simulator
 For one station:
 python simulator/charging_station.py EVCS-001
-To simulate all stations:
+
+For all stations:
 python simulator/run_all_stations.py
 
-8. Run Machine Learning Anomaly Detection
+8. Run anomaly detection
 python -m ml.anomaly_detection
 
-9. Evaluate the ML Model
+9. Evaluate the model
 python -m ml.evaluate_model
 
-10. Analyze Anomalies
+10. Analyze anomalies
 python -m ml.analyze_anomalies
 
-
----Future Improvements---
-Real-world EV charging datasets
-Real-time ML-based anomaly prediction
-Automated anomaly alerts
-Predictive maintenance
-Cloud deployment
-API authentication
-More charging stations
-Advanced machine learning models
-Historical charging session analytics
-Automated Power BI data refresh
+11. Run demand prediction
+python -m ml.demand_prediction
 
 
----Project Goal---
+Future Improvements
 
-The goal of this project is to demonstrate how real-time EV charging data can be collected, stored, analyzed using Machine Learning, and transformed into actionable insights through data visualization.
+Some possible improvements are:
 
-The project combines backend development, database management, machine learning, data analysis, and business intelligence into a single end-to-end data platform.
+Use real EV charging datasets
+Add real-time anomaly alerts
+Add predictive maintenance
+Deploy the backend to the cloud
+Add API authentication
+Add more charging stations
+Improve the demand prediction model
+Automate Power BI data refresh
+
+
+Project Goal
+
+The main goal of this project is to build a complete system that takes EV charging data from simulation to storage, Machine Learning analysis and visualization.
+
+The project gave me practical experience with backend development, PostgreSQL, Machine Learning, data analysis and Power BI.
